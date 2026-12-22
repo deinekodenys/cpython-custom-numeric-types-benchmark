@@ -4,9 +4,12 @@
 
 ## English
 
-This is the full protocol. It is published before the first run of either campaign, and the launch
-script refuses to start a server until the published text matches the text it carries. The
-`protocol_md5` field of the raw data files is the checksum of this document.
+This is the full protocol, version 2. Version 1 was published on 22 December 2026 before the first
+run of either campaign (commit `dfa6fe2`), and campaign 6 was measured under it. Version 2 is for
+campaign 5 and is published before the first run of that campaign; section 8 lists the changes. The
+launch script refuses to start a server until the published text matches the text it carries. The
+`protocol_md5` field of the raw data files is the checksum of the version under which the campaign
+was measured.
 
 ### 1. Purpose and what is already known
 
@@ -20,14 +23,14 @@ The authors know the results of campaign 4, made on an AMD A10-8700P laptop (sta
 directions predicted below agree with those results, so campaigns 5 and 6 test whether the
 directions carry over to other processors.
 
-On 22 December 2026, before this protocol was published, the launch script was rehearsed twice on
-virtual servers of Amazon EC2 (Intel Xeon Platinum 8375C and AMD EPYC 7R32). A rehearsal includes
-the smoke test of 6 short runs, so its numbers are known as well: state placement +25.4 % and
-+22.6 % on Intel, +21.8 % and +18.1 % on AMD, the effect of the API not established in any of the
-four. A virtual server has no fixed frequency, and these numbers are not used in the analysis. The
-predictions and the rules of section 4 were written before the rehearsals; since then only their
-terms were made uniform, and their content has not changed. After the rehearsals only `node.sh` and
-`counters.py` were corrected, which do not take part in the timing.
+On 22 December 2026, before version 1 of this protocol was published, the launch script was
+rehearsed twice on virtual servers of Amazon EC2 (Intel Xeon Platinum 8375C and AMD EPYC 7R32). A
+rehearsal includes the smoke test of 6 short runs, so its numbers are known as well: state placement
++25.4 % and +22.6 % on Intel, +21.8 % and +18.1 % on AMD, the effect of the API not established in
+any of the four. A virtual server has no fixed frequency, and these numbers are not used in the
+analysis. The predictions and the rules of section 4 were written before the rehearsals; since then
+only their terms were made uniform, and their content has not changed. Between the rehearsals and
+version 1 only `node.sh` and `counters.py` were corrected, which do not take part in the timing.
 
 ### 2. Measured cases and run plan
 
@@ -101,7 +104,7 @@ dc2e7aa665b5527667250006cad7f6b643ed29dc0b2e1a4b2f922e38a7eea646  run_campaign.s
 b3b2080449f25eef79233289df09fc4f8c17439223493f8049db67f833283414  node.sh
 580d272559027b87f7537534c13109ea03a7d0ca65fbe3ab82850478a9a8e93a  collect.sh
 d47e9ee63e30b6e2ef4809b0c0010bea565ceff6efb59bcc16b9b7252548ef07  hw.py
-175227fa045955cbd5afcd82ec7e4fefe39be7a1f06976204ceb62f36f3fb6fc  prepare_server.py
+3a50e4eb3aaa83f3aaffecdfae8e5177060ddcbecffb253844f8faa14aa96996  prepare_server.py
 83d657b5b981163519ca96dd524e4488d57bd0de1834b5d1094fb79dd1b21dfd  campaign.py
 cefad84e4deec06434701863d8345a067988ddc635066945b39623946ea78f01  confirmatory.py
 e5225c128252354578d0aba52f1d93b038fcac10ab1c02bca1f40e64a09ab820  post_hoc.py
@@ -110,11 +113,29 @@ f63f225e1ea83a7f58ad645666ebc309d51ec39b89dd38a0f1a3b7f764d6305b  multiplicity_c
 89bed6b61248f3b91c59c408eafa6de61d2a6315335e6fd348010880fb586e12  counters.py
 ```
 
+### 8. Changes
+
+**Version 2, written on 22 December 2026.** Attempt 1 of campaign 5 (`c7i.metal-24xl`) ended while
+the server was being prepared, and nothing was measured. The core held 2399.99 MHz at a limit of
+2400 MHz. The Linux kernel applies a new limit with a short delay, `prepare_server.py` read the
+limits back too early and reported that no fixed frequency was held. It now reads them again until
+they appear, for up to 5 seconds. Its checksum in section 7 is new, the other 13 are those of
+version 1. The cases, the run plan, the predictions, the rules of section 4 and the conditions of
+section 5 have not changed.
+
+The same command completed campaign 6 under version 1: on its server the limits appeared in time.
+Its results had not been opened when version 2 was written. Campaign 6 is not repeated (section 6),
+and the launch script, which does not take part in the measurement, now compares the protocol only
+for a campaign that is still to be run.
+
 ## Українська
 
-Це повний протокол. Його опубліковано до першого прогону обох кампаній, і скрипт запуску не піднімає
-сервери, доки опублікований текст не збігається з тим, який він несе. Поле `protocol_md5` у файлах
-первинних даних є контрольною сумою цього документа.
+Це повний протокол, друга редакція. Першу редакцію опубліковано 22 грудня 2026 року, до першого
+прогону обох кампаній (коміт `dfa6fe2`), і за нею виміряно кампанію 6. Друга редакція призначена для
+кампанії 5 й опублікована до першого прогону цієї кампанії; зміни наведено в розділі 8. Скрипт
+запуску не запускає серверів, доки опублікований текст не збігається з тим, який він несе. Поле
+`protocol_md5` у файлах первинних даних є контрольною сумою тієї редакції, за якою виміряно
+кампанію.
 
 ### 1. Мета і що вже відомо
 
@@ -128,14 +149,14 @@ f63f225e1ea83a7f58ad645666ebc309d51ec39b89dd38a0f1a3b7f764d6305b  multiplicity_c
 Прогнозовані нижче напрями збігаються з цими результатами, тому кампанії 5 і 6 перевіряють, чи
 зберігаються напрями на інших процесорах.
 
-22 грудня 2026 року, до публікації цього протоколу, скрипт запуску двічі випробувано на віртуальних
-серверах Amazon EC2 (Intel Xeon Platinum 8375C і AMD EPYC 7R32). Кожне випробування містить пробний
-запуск (smoke test) із 6 коротких прогонів, тому його числа теж відомі: розміщення стану +25,4 % і
-+22,6 % на Intel, +21,8 % і +18,1 % на AMD, ефект вибору API в жодному з чотирьох запусків не
-встановлено. Віртуальний сервер не має фіксованої частоти, і ці числа в аналізі не використовуються.
-Прогнози і правила розділу 4 написано до випробувань, відтоді в них узгоджено лише терміни, а зміст
-не змінювався. Після випробувань виправлено лише `node.sh` і `counters.py`, які не беруть участі у
-вимірюванні часу.
+22 грудня 2026 року, до публікації першої редакції цього протоколу, скрипт запуску двічі випробувано
+на віртуальних серверах Amazon EC2 (Intel Xeon Platinum 8375C і AMD EPYC 7R32). Кожне випробування
+містить пробний запуск (smoke test) із 6 коротких прогонів, тому його числа теж відомі: розміщення
+стану +25,4 % і +22,6 % на Intel, +21,8 % і +18,1 % на AMD, ефект вибору API в жодному з чотирьох
+запусків не встановлено. Віртуальний сервер не має фіксованої частоти, і ці числа в аналізі не
+використовуються. Прогнози і правила розділу 4 написано до випробувань, відтоді в них узгоджено лише
+терміни, а зміст не змінювався. Після випробувань, до першої редакції, виправлено лише `node.sh` і
+`counters.py`, які не беруть участі у вимірюванні часу.
 
 ### 2. Випадки і план прогонів
 
@@ -203,3 +224,18 @@ CPython 3.12.11 (`--enable-optimizations --with-lto`) і обидва модул
 ### 7. Код
 
 SHA-256 файлів, які беруть участь у вимірюванні та аналізі, наведено в розділі 7 англійського тексту.
+
+### 8. Зміни
+
+**Друга редакція, складена 22 грудня 2026 року.** Перша спроба кампанії 5 (`c7i.metal-24xl`)
+закінчилася під час підготовки сервера, і нічого не виміряно. Вимірювальне ядро тримало 2399,99 МГц
+за межі 2400 МГц. Операційна система застосовує нову межу частоти з невеликою затримкою, а
+`prepare_server.py` перечитав межі зарано й повідомив, що фіксована частота не тримається. Тепер він
+перечитує їх, доки вони зʼявляться, але не довше ніж 5 секунд. Його контрольна сума в розділі 7
+нова, решта 13 ті самі, що в першій редакції. Випадки, план прогонів, прогнози, правила розділу 4 й
+умови розділу 5 не змінилися.
+
+Кампанію 6 та сама команда виконала за першою редакцією: на її сервері межі застосувалися вчасно.
+Коли складали другу редакцію, результатів кампанії 6 ще не відкривали. Кампанія 6 не повторюється
+(розділ 6), а скрипт запуску, який не бере участі у вимірюванні, тепер звіряє протокол лише для
+кампанії, яку ще належить виконати.
